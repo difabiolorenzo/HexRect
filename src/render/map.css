@@ -1,0 +1,114 @@
+/* Carte : couleurs des tokens (src/ui/tokens.css). Les ordres se distinguent aussi par leurs sceaux. */
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  touch-action: none;
+}
+.map-bg { fill: var(--phase-map); }
+.map-edge { fill: none; stroke: var(--phase-frame); stroke-width: 4; }
+.watermark { stroke: var(--phase-map-lines); stroke-width: 1.5; pointer-events: none; }
+
+.house-1 { fill: var(--house-1); } .house-1-rock { fill: var(--house-1-rock); }
+.house-2 { fill: var(--house-2); } .house-2-rock { fill: var(--house-2-rock); }
+.house-3 { fill: var(--house-3); } .house-3-rock { fill: var(--house-3-rock); }
+.house-4 { fill: var(--house-4); } .house-4-rock { fill: var(--house-4-rock); }
+.house-5 { fill: var(--house-5); } .house-5-rock { fill: var(--house-5-rock); }
+.house-6 { fill: var(--house-6); } .house-6-rock { fill: var(--house-6-rock); }
+.house-free { fill: var(--house-free); } .house-free-rock { fill: var(--house-free-rock); stroke: var(--house-free-rock); stroke-width: 1; stroke-linejoin: round; }
+/* Bord du dessus : couleur du flanc, 1 px pour une île libre, 2 px pour une île possédée. */
+.face { stroke-linejoin: round; }
+.house-free { stroke: var(--house-free-rock); stroke-width: 1; }
+.house-1.face { stroke: var(--house-1-rock); stroke-width: 2; }
+.house-2.face { stroke: var(--house-2-rock); stroke-width: 2; }
+.house-3.face { stroke: var(--house-3-rock); stroke-width: 2; }
+.house-4.face { stroke: var(--house-4-rock); stroke-width: 2; }
+.house-5.face { stroke: var(--house-5-rock); stroke-width: 2; }
+.house-6.face { stroke: var(--house-6-rock); stroke-width: 2; }
+/* Sélection : bord `focus` en 6 px, jamais une autre couleur. */
+.face.selected-ring { stroke: var(--focus); stroke-width: 6; }
+.island:hover .face { filter: brightness(1.07); }
+
+.island { cursor: pointer; --ink: var(--house-ink-light); }
+.island.o1 { --ink: var(--house-1-ink); }
+.island.o5 { --ink: var(--house-5-ink); }
+.island.ofree { --ink: var(--house-free-ink); }
+.glyph { color: var(--ink); }
+.badge { fill: var(--surface); stroke: var(--onde); stroke-width: 2.5; }
+.glyph-small { color: var(--house-ink-light); }
+.glyph-spent { opacity: 0.55; }
+.rank { fill: var(--house-ink-light); font: 800 14px/1 var(--font-sans, system-ui); font-variant-numeric: tabular-nums; }
+.defense-dots { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.link-diamond { fill: var(--gold); stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round; }
+
+/* Pointillé de cible (3 px, tirets 5/4) : `target-own` sur vos cases, `target-enemy` sur les autres. */
+.target-own, .target-enemy { fill: none; stroke-width: 3; stroke-dasharray: 5 4; stroke-linejoin: round; pointer-events: none; }
+.target-own { stroke: var(--target-own); }
+.target-enemy { stroke: var(--target-enemy); }
+
+/* Pastille « unité prête » : vos unités qui peuvent encore attaquer ce tour. */
+.unit-ready { pointer-events: none; }
+.unit-ready-ground { fill: var(--unit-ready-ground); stroke: var(--unit-ready); stroke-width: 2; }
+.unit-ready-dot { fill: var(--unit-ready); }
+
+/* Case de la consigne (leçons) : anneau or sur un liseré sombre, plein, distinct du pointillé des cibles. */
+.lesson-hint-ground, .lesson-hint { fill: none; stroke-linejoin: round; pointer-events: none; }
+.lesson-hint-ground { stroke: var(--surface); stroke-width: 9; }
+.lesson-hint { stroke: var(--gold); stroke-width: 5; }
+[data-motion='normal'] .lesson-hint { animation: consigne 1.6s ease-in-out infinite; }
+@keyframes consigne { 50% { opacity: 0.4; } }
+
+/* Focus clavier : contour `focus` de 6 px sur l'île. */
+.focus-ring { fill: none; stroke: var(--focus); stroke-width: 6; stroke-linejoin: round; pointer-events: none; display: none; }
+.island:focus { outline: none; }
+.island:focus-visible .focus-ring { display: inline; }
+
+/* Mouvement (fiche Mouvement du design system). Tout ce qui suit ne vit que sous [data-motion='normal'] :
+   en mouvement réduit, l'état final s'affiche tel quel. `--d` : retard posé par map.js. */
+.effets { pointer-events: none; }
+.pret { transform-box: fill-box; transform-origin: 50% 100%; }
+.corps, .onde, .perdu, .unit-ready, .unit-ready-dot { transform-box: fill-box; transform-origin: center; }
+.island.o1 { --onde: var(--house-1); } .island.o2 { --onde: var(--house-2); } .island.o3 { --onde: var(--house-3); }
+.island.o4 { --onde: var(--house-4); } .island.o5 { --onde: var(--house-5); } .island.o6 { --onde: var(--house-6); }
+.onde { fill: none; stroke: var(--onde); stroke-width: 5; stroke-linejoin: round; }
+.vol-fond { stroke-width: 2; }
+.ancien, .onde, .perdu, .vol, .phase-sortante { opacity: 0; }
+
+@keyframes sort { from { opacity: 1; } to { opacity: 0; } }
+@keyframes entre { from { opacity: 0; } }
+@keyframes souleve { 35% { transform: translateY(-9px) scale(1.06); } }
+@keyframes onde { from { opacity: 1; } to { opacity: 0; transform: scale(1.5); } }
+@keyframes gonfle { 40% { transform: scale(1.16); } }
+@keyframes pose { from { opacity: 0; transform: translateY(-22px); } 40% { opacity: 1; } }
+@keyframes surgit { from { opacity: 0; transform: translateY(26px); } }
+@keyframes enfonce { 40% { transform: translateY(5px) scale(0.95); } }
+@keyframes secoue { 20% { transform: translateX(-4px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } }
+@keyframes perdu { from { opacity: 1; } to { opacity: 0; transform: translateY(-26px) scale(0.8); } }
+@keyframes vol { from { opacity: 1; transform: translate(var(--dx), var(--dy)); } 99% { opacity: 1; } to { opacity: 0; transform: none; } }
+@keyframes pastille { from { transform: scale(0); } }
+@keyframes respire { 50% { stroke-width: 5; } }
+@keyframes marche { to { stroke-dashoffset: -9; } } /* un tiret et son vide : la boucle est sans raccord */
+@keyframes sautille { 6% { transform: scale(1.12, 0.86); } 18% { transform: translateY(-7px) scale(0.94, 1.08); } 30% { transform: scale(1.1, 0.9); } 38%, 100% { transform: none; } }
+@keyframes bat { 50% { transform: scale(1.35); } }
+
+[data-motion='normal'] .anim-take .ancien { animation: sort var(--dur-move) var(--ease-out) var(--d, 0ms) both; }
+[data-motion='normal'] .anim-take .corps { animation: souleve var(--dur-settle) var(--ease-out) var(--d, 0ms); }
+[data-motion='normal'] .anim-merge .corps { animation: gonfle var(--dur-settle) var(--ease-out) var(--d, 0ms); }
+[data-motion='normal'] .anim-build .glyph { animation: pose var(--dur-move) var(--ease-land) var(--d, 0ms) backwards; }
+[data-motion='normal'] .anim-purge .corps, [data-motion='normal'] .anim-hit .corps { animation: enfonce var(--dur-move) var(--ease-out) var(--d, 0ms); }
+[data-motion='normal'] .anim-cut .corps, [data-motion='normal'] .anim-refus .corps { animation: secoue var(--dur-move) linear var(--d, 0ms); }
+[data-motion='normal'] .anim-open .corps { animation: surgit var(--dur-settle) var(--ease-out) var(--d, 0ms) backwards; }
+[data-motion='normal'] .onde { animation: onde var(--dur-settle) var(--ease-out) var(--d, 0ms); }
+[data-motion='normal'] .perdu { animation: perdu var(--dur-phase) var(--ease-out) var(--d, 0ms) both; }
+[data-motion='normal'] .vol { animation: vol 260ms var(--ease-out); }
+[data-motion='normal'] .arrive { animation: entre 1ms linear 250ms backwards; }
+[data-motion='normal'] .phase-sortante { animation: sort var(--dur-phase) linear; }
+/* Cases jouables, en continu : vos cases respirent, le pointillé des cases à prendre avance, le point des unités prêtes bat et l'unité sautille. `--horloge` : posée par view.js. */
+[data-motion='normal'] .target-own { animation: respire var(--dur-breath) ease-in-out var(--d, 0ms) infinite; }
+[data-motion='normal'] .target-enemy { animation: marche calc(var(--dur-breath) / 2) linear infinite; }
+[data-motion='normal'] .unit-ready-dot { animation: bat var(--dur-breath) ease-in-out infinite; }
+[data-motion='normal'] .pret { animation: sautille var(--dur-breath) ease-in-out calc(var(--horloge, 0ms) - var(--p)) infinite; }
+[data-motion='normal'] .revele .target-own { animation: entre var(--dur-quick) linear var(--d, 0ms) backwards, respire var(--dur-breath) ease-in-out var(--d, 0ms) infinite; }
+[data-motion='normal'] .revele .target-enemy { animation: entre var(--dur-quick) linear var(--d, 0ms) backwards, marche calc(var(--dur-breath) / 2) linear infinite; }
+[data-motion='normal'] .a-vous .unit-ready { animation: pastille var(--dur-settle) var(--ease-land) backwards; }

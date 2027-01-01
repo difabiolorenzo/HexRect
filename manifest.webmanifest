@@ -1,0 +1,19 @@
+{
+  "name": "HexRect",
+  "short_name": "HexRect",
+  "description": "Stratégie sur îles hexagonales : deux à six ordres, vingt-deux vagues.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1e1a26",
+  "theme_color": "#1e1a26",
+  "categories": ["games"],
+  "icons": [
+    { "src": "src/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "src/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "src/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "src/assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

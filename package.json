@@ -1,0 +1,19 @@
+{
+  "name": "hexrect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HexRect : jeu de stratégie hexagonal en 22 vagues.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs",
+    "pack": "node scripts/pack.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "e2e": "node scripts/build.mjs && node scripts/e2e.mjs",
+    "ci": "npm run check && npm test"
+  }
+}

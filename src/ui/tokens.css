@@ -1,0 +1,38 @@
+/* Tokens du design system HexRect (project/tokens.json). Aucune police distante : les polices du système
+   sont utilisées si elles sont installées, sinon des polices de repli (voir dev/docs/DECISIONS.md). */
+:root {
+  --surface: #1e1a26; --surface-raised: #2c2638; --surface-track: #3a3346; --border: #4a4258;
+  --scrim: rgba(30, 26, 38, 0.74); --parchment: #f4ecdb;
+  --ink: #f1e6cf; --ink-phrase: #e9ddf0; --ink-soft: #dcd2e3; --ink-muted: #bfb3c9;
+  --gold: #e2b44f; --focus: #f3cf7a;
+  --unit-ready: #f3cf7a; --unit-ready-ground: #1e1a26;
+  --price-ok-active: #7a4e00; --price-ko: #ff9c8c; --price-ko-active: #a3301f;
+  --gauge-ok: #b5e655; --gauge-warn: #f2b14c; --gauge-danger: #ff8a80;
+  --target-own: #5b3fa0; --target-enemy: #7a1e12;
+  --house-free: #f4ecdb; --house-free-ink: #2a2230; --house-free-rock: #a89a7c;
+  --house-1: #e2b44f; --house-1-ink: #1e1a26; --house-1-rock: #8c6519;
+  --house-2: #b9472a; --house-2-rock: #6e2a15;
+  --house-3: #45659e; --house-3-rock: #233a63;
+  --house-4: #2f7562; --house-4-rock: #174236;
+  --house-5: #a9b0ba; --house-5-ink: #1e1a26; --house-5-rock: #5d636d;
+  --house-6: #8a55a8; --house-6-rock: #4b2a60;
+  --house-ink-light: #ffffff;
+  --frieze-nigredo: #6a6078; --frieze-albedo: #f4ecdb; --frieze-rubedo: #d9363e; --frieze-cloture: #e2b44f;
+
+  --font-display: 'IM Fell English SC', Georgia, serif;
+  --font-sans: 'Alegreya Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --space-2xs: 2px; --space-xs: 4px; --space-s: 6px; --space-m: 8px; --space-l: 12px; --space-xl: 18px; --space-2xl: 24px;
+  --radius-xs: 2px; --radius-pill: 5px; --radius-s: 6px; --radius-m: 8px; --radius-l: 10px; --radius-xl: 12px; --radius-map: 14px;
+  --target-min: 48px;
+
+  /* Mouvement (fiche Mouvement). `dur-turn` : durée d'un tour adverse, reprise par TURN_MS dans src/ui/motion.js. */
+  --dur-quick: 160ms; --dur-move: 320ms; --dur-settle: 480ms; --dur-turn: 750ms; --dur-phase: 900ms; --dur-title: 2400ms; --dur-breath: 2400ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); --ease-land: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* Les quatre thèmes de phase : seuls la carte, son cadre, le badge et la frise changent. */
+[data-phase='nigredo'] { --phase-map: #3b3446; --phase-map-lines: #564d63; --phase-frame: #141018; --phase-badge: #0f0c12; --phase-badge-ink: #f1e6cf; --phase-frieze: #6a6078; }
+[data-phase='albedo'] { --phase-map: #f7f3ea; --phase-map-lines: #dcd3c2; --phase-frame: #ffffff; --phase-badge: #ffffff; --phase-badge-ink: #1e1a26; --phase-frieze: #f4ecdb; }
+[data-phase='rubedo'] { --phase-map: #e3ae9c; --phase-map-lines: #c98c78; --phase-frame: #c0262d; --phase-badge: #c0262d; --phase-badge-ink: #ffffff; --phase-frieze: #d9363e; }
+[data-phase='cloture'] { --phase-map: #e6c47a; --phase-map-lines: #c9a257; --phase-frame: #e2b44f; --phase-badge: #e2b44f; --phase-badge-ink: #1e1a26; --phase-frieze: #e2b44f; }
