@@ -307,7 +307,7 @@ __exp.regroup = regroup;
 
 __def("src/engine/conseil.js", function (__exp, __req) {
 // Règles « Conseil » : une bourse par ordre, des assauts et des bâtiments achetés, aucune unité ni bloc.
-// Voir l'ADR dans dev/docs/DECISIONS.md. Même contrat que les règles « Blocs » : analyse, apply, endTurn, ranking.
+// Même contrat que les règles « Blocs » : analyse, apply, endTurn, ranking.
 const {
   ASSAULT_COST, ASSAULT_STEP, FIRST_INCOME, FORT_COST, FORT_RESIST, LAST_WAVE, OWNED_RESIST, FREE_RESIST,
   VILLAGE_COST, VILLAGE_INCOME,

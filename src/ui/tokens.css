@@ -1,5 +1,5 @@
 /* Tokens du design system HexRect (project/tokens.json). Aucune police distante : les polices du système
-   sont utilisées si elles sont installées, sinon des polices de repli (voir dev/docs/DECISIONS.md). */
+   sont utilisées si elles sont installées, sinon des polices de repli. */
 :root {
   --surface: #1e1a26; --surface-raised: #2c2638; --surface-track: #3a3346; --border: #4a4258;
   --scrim: rgba(30, 26, 38, 0.74); --parchment: #f4ecdb;

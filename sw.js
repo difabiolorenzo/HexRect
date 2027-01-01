@@ -1,5 +1,5 @@
 // Fichier généré par scripts/build.mjs : ne pas modifier à la main.
-const CACHE = 'hexrect-aad4757ca5';
+const CACHE = 'hexrect-2c999c6bb2';
 const FILES = [
   "./",
   "index.html",

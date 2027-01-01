@@ -49,18 +49,12 @@ Le jeu est écrit en JavaScript (modules ES), HTML et CSS, **sans bibliothèque,
 ```sh
 npm start        # construit le jeu et le sert sur http://localhost:8080
 npm run build    # régénère dist/hexrect.js, regles.html et sw.js
-npm test         # lance les tests (node:test)
-npm run check    # vérifie la syntaxe
-npm run ci       # check, puis tests
-npm run e2e      # joue une partie de test dans un Chrome sans fenêtre
 npm run pack     # prépare _site/, le dossier à publier
+npm test         # lance les tests (node:test)
+npm run e2e      # joue une partie de test dans un Chrome ou Edge sans fenêtre
 ```
 
-Lancez `npm run build` après toute modification de `src/`. Le jeu charge `dist/hexrect.js`, et les tests échouent si un fichier généré est périmé. Ne modifiez pas à la main `dist/hexrect.js`, `regles.html` ni `sw.js`.
-
-`npm run e2e` affiche « E2E: PASS » ou la liste des échecs. Il lui faut Chrome, Edge (Windows) ou Chromium (Linux) ; s'il ne trouve pas le navigateur, donnez son chemin dans la variable d'environnement `CHROME`. Pour suivre ce test à l'écran, lancez `npm start`, puis ouvrez http://localhost:8080/tests/e2e.html.
-
-À chaque push et à chaque pull request, la CI lance `npm run ci`, puis `npm run e2e`.
+Lancez `npm run build` après toute modification de `src/`. Le jeu charge `dist/hexrect.js`. Ne modifiez pas à la main `dist/hexrect.js`, `regles.html` ni `sw.js`.
 
 ### Arborescence
 
@@ -72,9 +66,5 @@ Lancez `npm run build` après toute modification de `src/`. Le jeu charge `dist/
 | `src/ui/` | Écrans, réglages, sauvegarde, clavier, sons et animations |
 | `src/tutorial/` | Leçons du tutoriel : données et suivi, sans DOM |
 | `src/assets/` | Icônes et bannière |
-| `scripts/` | Construction, serveur local, vérifications |
-| `tests/` | Tests du moteur, de l'IA, du rendu, du tutoriel et de l'interface |
-
-## Publier
-
-Le workflow [`pages.yml`](.github/workflows/pages.yml) vérifie le jeu, puis le publie sur GitHub Pages à chaque push sur `main`. Il faut d'abord l'activer une fois dans le dépôt GitHub : **Settings → Pages → Source → GitHub Actions**. Pour un autre hébergement statique, lancez `npm run pack` et envoyez le contenu de `_site/`.
+| `scripts/` | Construction, serveur local |
+| `dev/public/` | Tests, vérifications, mesures d'équilibrage et création des icônes |
